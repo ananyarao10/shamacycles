@@ -58,15 +58,9 @@ const About = () => {
 
   return (
     <div className="relative overflow-hidden px-6 py-12">
-      <div className={`text-center mb-10 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-5'}`}>
-        <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-gray-900 dark:text-white tracking-[-0.02em]">ABOUT</h1>
-        <div className="h-1.25 w-3/5 mx-auto mt-6 bg-linear-to-r from-transparent via-red-600 to-transparent animate-[glow_3s_ease-in-out_infinite]"></div>
-      </div>
-
-      <div className="mb-4 flex justify-center">
-        <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-600 text-white text-sm font-semibold tracking-wide shadow-md">
-          Established 2009
-        </span>
+      <div className={`text-center mb-16 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-5'}`}>
+        <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-gray-900 dark:text-white tracking-[-0.02em] mb-8">ABOUT</h1>
+        <div className="h-1.25 w-3/5 mx-auto mb-10 bg-linear-to-r from-transparent via-red-600 to-transparent animate-[glow_3s_ease-in-out_infinite]"></div>
       </div>
 
       <section className={`flex flex-col md:flex-row gap-6 md:gap-6 justify-between mb-10 max-w-full mx-auto p-6 md:p-10 rounded-xl shadow-[0_10px_40px_rgba(220,38,38,0.15)] bg-cover bg-center transition-all duration-1000 ${sectionVisible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-10 scale-95'}`} style={{ backgroundImage: "url('/bike_abt.webp')" }}>
@@ -92,6 +86,9 @@ const About = () => {
           </h3>
           <div className="bg-white dark:bg-gray-100 bg-opacity-95 rounded-xl p-8 text-gray-900 dark:text-gray-800 text-sm shadow-md mt-4">
             Our mission is to build custom road, gravel, triathlon, and track bikes that feel good to ride, perform well, and look great all at the same time.
+          </div>
+          <div className="flex justify-center">
+            <span className="text-white dark:text-gray-400 text-sm font-light tracking-wide mt-5">Established 2009 · Owner Operated</span>
           </div>
         </div>
 

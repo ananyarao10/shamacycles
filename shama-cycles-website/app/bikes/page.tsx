@@ -19,6 +19,7 @@ const Bikes = () => {
   const [selectedImage, setSelectedImage] = useState(0);
   const [customBuildLineVisible, setCustomBuildLineVisible] = useState(false);
   const [latestBuildsLineVisible, setLatestBuildsLineVisible] = useState(false);
+  const [currentBuildIndex, setCurrentBuildIndex] = useState(0);
 
   const customBuildRef = useRef<HTMLHeadingElement>(null);
   const latestBuildsRef = useRef<HTMLHeadingElement>(null);
@@ -211,12 +212,45 @@ const Bikes = () => {
         <h2 ref={latestBuildsRef} className="text-2xl md:text-3xl font-bold text-gray-950 dark:text-white mb-12 text-center relative inline-block w-full">Our latest builds
           <span className={`absolute bottom-[-9] left-1/2 transform -translate-x-1/2 h-1 bg-red-600 rounded transition-all duration-1000 ${latestBuildsLineVisible ? 'w-35' : 'w-0'}`}></span>
         </h2>
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-          {builds.map((build) => (
-            <div key={build.id} className="group relative aspect-square overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition-transform hover:scale-105">
-              <Image src={build.image} alt={`Build ${build.id}`} className="object-cover group-hover:brightness-110 transition-all" fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw" />
-            </div>
-          ))}
+        
+        <div className="max-w-2xl mx-auto">
+          <div className="relative aspect-video rounded-xl overflow-hidden shadow-lg bg-gray-100 dark:bg-gray-800 w-full h-100">
+            <Image 
+              src={builds[currentBuildIndex].image} 
+              alt={`Build ${currentBuildIndex + 1}`} 
+              fill
+              className="object-cover transition-opacity duration-500"
+              sizes="(max-width: 768px) 100vw, 800px"
+            />
+            
+            <button 
+              onClick={() => setCurrentBuildIndex((prev) => (prev - 1 + builds.length) % builds.length)}
+              className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/90 dark:bg-gray-700/90 rounded-full flex items-center justify-center shadow hover:bg-white dark:hover:bg-gray-600 transition-all hover:scale-110 z-10"
+            >
+              <ChevronLeft size={24} />
+            </button>
+            
+            <button 
+              onClick={() => setCurrentBuildIndex((prev) => (prev + 1) % builds.length)}
+              className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/90 dark:bg-gray-700/90 rounded-full flex items-center justify-center shadow hover:bg-white dark:hover:bg-gray-600 transition-all hover:scale-110 z-10"
+            >
+              <ChevronRight size={24} />
+            </button>
+          </div>
+          
+          <div className="flex justify-center gap-3 mt-6">
+            {builds.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => setCurrentBuildIndex(index)}
+                className={`rounded-full transition-all duration-300 ${
+                  index === currentBuildIndex 
+                    ? 'bg-red-600 w-8 h-3 rounded-md' 
+                    : 'bg-gray-300 dark:bg-gray-600 w-3 h-3 hover:bg-gray-400 dark:hover:bg-gray-500'
+                }`}
+              />
+            ))}
+          </div>
         </div>
       </div>
 
