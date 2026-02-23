@@ -24,7 +24,7 @@ const About = () => {
   const [reviewsLineVisible, setReviewsLineVisible] = useState(false);
   const [shopLineVisible, setShopLineVisible] = useState(false);
 
-  const philipRef = useRef<HTMLDivElement>(null);
+  const philipRef = useRef<HTMLHeadingElement>(null);
   const reviewsRef = useRef<HTMLDivElement>(null);
   const shopRef = useRef<HTMLDivElement>(null);
 
@@ -70,12 +70,12 @@ const About = () => {
           </h3>
           <div className="flex flex-col gap-3">
             <div className="bg-white dark:bg-gray-800 rounded-lg p-4 shadow-md hover:-translate-y-2 hover:shadow-lg transition-all">
-              <div className="font-bold mb-2 text-gray-900 dark:text-white">A Personalized Approach</div>
-              <div className="text-gray-700 dark:text-gray-300 text-sm">We understand that every rider has a distinct style, taste, and set of goals. Whether you&apos;re racing or exploring gravel roads, we take the time to understand what matters most to you.</div>
+              <div className="font-bold mb-2 text-gray-900 dark:text-white">A Unique Approach to Individual Needs</div>
+              <div className="text-gray-700 dark:text-gray-300 text-sm">With new bike sales, upgrades, service, and fitting, we like to learn what each customer wants of their riding experience and then find the best way to provide that.</div>
             </div>
             <div className="bg-white dark:bg-gray-800 rounded-lg p-4 shadow-md hover:-translate-y-2 hover:shadow-lg transition-all">
               <div className="font-bold mb-2 text-gray-900 dark:text-white">Focused, Not Rushed</div>
-              <div className="text-gray-700 dark:text-gray-300 text-sm">Every build and service we do is intentional. We believe that bike building and detailing should be focused and never rushed, so every ride feels right.</div>
+              <div className="text-gray-700 dark:text-gray-300 text-sm">Whether new to the sport or a seasoned athlete, we strive to learn what your goals are and find the best way to help you achieve them. Or if you just happen to live nearby and need some quick help on your daily commuter, we are here for you.</div>
             </div>
           </div>
         </div>
@@ -85,7 +85,7 @@ const About = () => {
             <span className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-15 h-0.75 bg-white rounded"></span>
           </h3>
           <div className="bg-white dark:bg-gray-100 bg-opacity-95 rounded-xl p-8 text-gray-900 dark:text-gray-800 text-sm shadow-md mt-4">
-            Our mission is to build custom road, gravel, triathlon, and track bikes that feel good to ride, perform well, and look great all at the same time.
+            The typical buying experience of almost any industry is, what's in stock is what's best. That should not be how you buy a bike or service one. The fitting of a new bike is far more important than the industry leads on to. We believe in fit first and buy second. Not stocking all the bikes gives us the freedom to help get each customer what is best for them - not what is best for us to sell them. Even in servicing and upgrades, we consider everything for all we do for each client.
           </div>
           <div className="flex justify-center">
             <span className="text-white dark:text-gray-400 text-sm font-light tracking-wide mt-5">Established 2009 · Owner Operated</span>
@@ -99,59 +99,110 @@ const About = () => {
           <div className="flex flex-col gap-3">
             <div className="bg-white dark:bg-gray-800 rounded-lg p-4 shadow-md hover:-translate-y-2 hover:shadow-lg transition-all">
               <div className="font-bold mb-2 text-gray-900 dark:text-white">Listen & Understand</div>
-              <div className="text-gray-700 dark:text-gray-300 text-sm">We start with your goals, preferences, and budget</div>
+              <div className="text-gray-700 dark:text-gray-300 text-sm">We start by looking at fit and precision to understand what works best for you, balancing technical requirements with your goals.</div>
             </div>
             <div className="bg-white dark:bg-gray-800 rounded-lg p-4 shadow-md hover:-translate-y-2 hover:shadow-lg transition-all">
               <div className="font-bold mb-2 text-gray-900 dark:text-white">Design & Build</div>
-              <div className="text-gray-700 dark:text-gray-300 text-sm">We source and assemble components to create a bike that matches your exact fit and riding style</div>
+              <div className="text-gray-700 dark:text-gray-300 text-sm">We order and build the bike or frame based on your personalized fitting information we have.</div>
             </div>
             <div className="bg-white dark:bg-gray-800 rounded-lg p-4 shadow-md hover:-translate-y-2 hover:shadow-lg transition-all">
               <div className="font-bold mb-2 text-gray-900 dark:text-white">Refine & Fit</div>
-              <div className="text-gray-700 dark:text-gray-300 text-sm">Every build includes a fitting so your ride feels perfect</div>
+              <div className="text-gray-700 dark:text-gray-300 text-sm">We finish by fitting the bike to you. Finally, you're out riding the bike that was built for you - not the masses.</div>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="border-t border-gray-200 mx-auto px-6 py-12 text-center">
-        <p className="text-gray-800 dark:text-gray-200 leading-relaxed">
-          Founded in 2009, Shama Cycles was built on a simple philosophy: real bikes for real cyclists.
-          From day one, the focus has been on thoughtful craftsmanship, personalized service, and doing
-          things the right way. More than 15 years later, Shama Cycles remains independently owned and
-          operated by Philip, serving riders who value quality.
-        </p>
-      </section>
+      <section className="border-t border-gray-200 dark:border-gray-700 py-20">
+        <div className="mx-auto">
+          <div className="mb-12">
+            <h2
+              ref={philipRef}
+              className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white relative inline-block"
+            >
+              Meet Philip Shama
+              <span
+                className={`absolute -bottom-1.5 left-0 h-0.75 bg-red-600 rounded-full transition-all duration-1000 ${
+                  philipLineVisible ? 'w-20' : 'w-0'
+                }`}
+              />
+            </h2>
+          </div>
 
-      <section className="px-6 py-12 border-t border-gray-200 flex flex-col md:flex-row gap-8 md:gap-12 items-center md:items-start justify-center mb-8 mx-auto">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {[1,2,3,4].map(i => (
-            <div key={i} className="relative w-76 h-48 sm:h-52">
-              <Image src={`/philip_${i}.webp`} alt="" className="rounded-xl object-cover shadow-lg transform transition-all hover:scale-105" fill />
+          <div className="mb-10 space-y-4">
+            <p className="text-xs font-semibold tracking-[0.18em] uppercase text-gray-400">How it started</p>
+            <div className="md:float-right md:ml-6 md:mb-2 relative w-full md:w-76 h-48 sm:h-52 rounded-xl overflow-hidden shadow-lg">
+              <Image
+                src="/philip_1.webp"
+                alt="Philip Shama"
+                className="object-cover"
+                fill
+              />
             </div>
-          ))}
-        </div>
-        <div className="max-w-xl space-y-4 text-center md:text-left">
-          <h1 ref={philipRef} className="text-3xl font-bold relative inline-block text-gray-900 dark:text-white">Meet Philip Shama
-            <span className={`absolute bottom-[-9] left-0 md:left-0 h-1 bg-red-600 rounded transition-all duration-1000 ${philipLineVisible ? 'w-20' : 'w-0'}`}></span>
-          </h1>
-          <p className='mt-3 text-gray-700 dark:text-gray-300'>Philip Shama loves many things. He enjoys fresh brewed coffee in the morning, watching Le Tour (well, actually all tours), and spending time with his family. But he&apos;s also one of those people lucky enough to say he really loves his job.</p>
-          <p className='text-gray-700 dark:text-gray-300'>His passion for fine detail and commitment to quality craftsmanship can be seen in every bike that leaves the shop. Philip believes the riding experience doesn&apos;t stop when a client picks up their bike — he follows up to make sure each ride feels just right.</p>
-          <p className='text-gray-700 dark:text-gray-300'>When he&apos;s not at the shop, you can find Philip riding his bike around Houston or racing throughout the season.</p>
+            <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
+              I rode BMX bikes around as a kid as many of us did. Daredevil acts with friends with the occasional crash and knocking the wind out of myself. As a teenager I got a Schwinn World Tour road bike for my birthday. Riding longer and faster was fun but lonely as the only one of my friends with a road bike. After turning 16, not much need for a bike.
+            </p>
+            <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
+              Mid-20s, some friends convinced me to do a sprint triathlon. I sucked at the swim, not a bad run, but{' '}
+              <span className="font-semibold text-gray-900 dark:text-white">I loved the bike.</span>{' '}
+              That began my obsession. I later found myself working at bike shops and loving helping people enjoy the sport. As I learned more about bike fitting and the difference it made in my own cycling and the people I worked with, fitting became my passion. I loved being able to play with geometries.
+            </p>
+            <div className="clear-both" />
+          </div>
+
+          <div className="mb-10 space-y-4">
+            <p className="text-xs font-semibold tracking-[0.18em] uppercase text-gray-400">The shop</p>
+            <div className="md:float-left md:mr-6 md:mb-2 relative w-full md:w-76 h-48 sm:h-52 rounded-xl overflow-hidden shadow-lg">
+              <Image
+                src="/philip_2.webp"
+                alt=""
+                className="object-cover"
+                fill
+              />
+            </div>
+            <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
+              Opening Shama Cycles as a fit-focused bike shop let me honor two values at once. First, I make appointments so your time is protected whether you're coming in for a fit, a new bike, or an upgrade. Second, as a new father when I opened, it let me guard my time with my daughter while working retail.
+            </p>
+            <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
+              Now my daughter is in college and I have toddler twin boys who appreciate the schedule the shop affords me. Most people noticing the hours of 1pm to 4pm on Saturdays and closed Sundays. The joke being, you should be out riding Saturday morning...just like we are. We will see ya after lunch. 
+            </p>
+            <div className="clear-both" />
+          </div>
+
+          <div className="mb-10 space-y-4">
+            <p className="text-xs font-semibold tracking-[0.18em] uppercase text-gray-400">Miles ridden, lessons learned</p>
+            <div className="md:float-right md:ml-6 md:mb-2 relative w-full md:w-76 h-48 sm:h-52 rounded-xl overflow-hidden shadow-lg">
+              <Image
+                src="/philip_3.webp"
+                alt=""
+                className="object-cover"
+                fill
+              />
+            </div>
+            <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
+              Since starting the shop in 2009 I have raced everything from an Ironman in Texas to road crits as a Cat 2. Gravel locally and out in the mountains, some mountain biking, some track. A century under 4 hours with friends. The summit of Pike's Peak at 14,000 feet. I've even tangled with a vehicle on the road and, luckily, came back from that.
+            </p>
+            <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
+              Cycling has caused me to suffer in many self-inflicted ways, though it's caused me to grow so much and given me so many amazing relationships. Those life lessons guide everything I do with my customers, and I share all I can to help them enjoy this sport as much as I do. When not working or riding, I am usually enjoying all the time I can with my children, family and friends. Life is good
+            </p>
+            <div className="clear-both" />
+          </div>
         </div>
       </section>
 
-      <section className="px-6 py-12 border-t border-gray-200 mx-auto">
+      <section className="px-6 py-12 border-t border-gray-200 dark:border-gray-700 mx-auto">
         <div className="mb-12">
-          <h2 ref={shopRef} className="text-2xl md:text-3xl font-bold text-center mb-4 relative inline-block w-full text-gray-900 dark:text-white">Where the ride begins
-            <span className={`absolute bottom-[-9] left-1/2 transform -translate-x-1/2 h-1 bg-red-600 rounded transition-all duration-1000 ${shopLineVisible ? 'w-48' : 'w-0'}`}></span>
+          <h2 ref={shopRef} className="text-2xl md:text-3xl font-bold text-center mb-4 relative inline-block w-full text-gray-900 dark:text-white">
+            Where the ride begins
+            <span className={`absolute -bottom-2.25 left-1/2 transform -translate-x-1/2 h-1 bg-red-600 rounded transition-all duration-1000 ${shopLineVisible ? 'w-48' : 'w-0'}`}></span>
           </h2>
           <p className="text-center text-gray-700 dark:text-gray-300 max-w-2xl mx-auto mt-6">Our shop is a gathering place for our community. Browse premium gear, find your next ride, and connect with fellow cyclists.</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10">
           <div className={`transition-all duration-1000 delay-100 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'}`}>
-            <div className="group h-64 bg-gray-300 relative rounded-xl overflow-hidden mb-6 shadow-lg hover:shadow-2xl transition-all hover:-translate-y-2">
-              <Image src="/community_2.jpeg" alt="Shop & Gear" className="object-cover group-hover:scale-105 transition-transform duration-300" fill />
+            <div className="group h-64 bg-gray-300 relative rounded-xl overflow-hidden mb-6 shadow-lg">
+              <Image src="/community_2.jpeg" alt="Shop & Gear" className="object-cover" fill />
               <div className="absolute inset-0 bg-linear-to-t from-black/40 to-transparent"></div>
               <div className="absolute bottom-4 left-4 flex items-center gap-2 text-white">
                 <Zap size={20} className="text-red-400" />
@@ -161,8 +212,8 @@ const About = () => {
           </div>
 
           <div className={`transition-all duration-1000 delay-200 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'}`}>
-            <div className="group h-64 bg-gray-300 relative rounded-xl overflow-hidden mb-6 shadow-lg hover:shadow-2xl transition-all hover:-translate-y-2">
-              <Image src="/community_1.jpeg" alt="Community Hub" className="object-cover group-hover:scale-105 transition-transform duration-300" fill />
+            <div className="group h-64 bg-gray-300 relative rounded-xl overflow-hidden mb-6 shadow-lg">
+              <Image src="/community_1.jpeg" alt="Community Hub" className="object-cover" fill />
               <div className="absolute inset-0 bg-linear-to-t from-black/40 to-transparent"></div>
               <div className="absolute bottom-4 left-4 flex items-center gap-2 text-white">
                 <Calendar size={20} className="text-red-400" />
@@ -172,8 +223,8 @@ const About = () => {
           </div>
 
           <div className={`transition-all duration-1000 delay-300 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'}`}>
-            <div className="group h-64 bg-gray-300 relative rounded-xl overflow-hidden mb-6 shadow-lg hover:shadow-2xl transition-all hover:-translate-y-2">
-              <Image src="/community_3.webp" alt="Apparel" className="object-cover group-hover:scale-105 transition-transform duration-300" fill />
+            <div className="group h-64 bg-gray-300 relative rounded-xl overflow-hidden mb-6 shadow-lg transition-all">
+              <Image src="/community_3.webp" alt="Apparel" className="object-cover" fill />
               <div className="absolute inset-0 bg-linear-to-t from-black/40 to-transparent"></div>
               <div className="absolute bottom-4 left-4 flex items-center gap-2 text-white">
                 <Users size={20} className="text-red-400" />
@@ -184,9 +235,11 @@ const About = () => {
         </div>
       </section>
 
+      {/* ── Reviews ─────────────────────────────────────────────────── */}
       <section className="px-6 py-12 mx-auto border-t border-gray-200 dark:border-gray-700">
-        <h2 ref={reviewsRef} className="text-2xl md:text-3xl font-bold text-center mb-12 mt-4 relative inline-block w-full text-gray-900 dark:text-white">What our customers are saying
-          <span className={`absolute bottom-[-9] left-1/2 transform -translate-x-1/2 h-1 bg-red-600 rounded transition-all duration-1000 ${reviewsLineVisible ? 'w-35' : 'w-0'}`}></span>
+        <h2 ref={reviewsRef} className="text-2xl md:text-3xl font-bold text-center mb-12 mt-4 relative inline-block w-full text-gray-900 dark:text-white">
+          What our customers are saying
+          <span className={`absolute bottom-[-9px] left-1/2 transform -translate-x-1/2 h-1 bg-red-600 rounded transition-all duration-1000 ${reviewsLineVisible ? 'w-36' : 'w-0'}`}></span>
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {reviews.map((r, idx) => (
@@ -195,7 +248,7 @@ const About = () => {
                 <div className="w-12 h-12 rounded-full bg-linear-to-br from-red-600 to-red-800 text-white font-bold flex items-center justify-center">{r.avatarLetter}</div>
                 <div className="flex flex-col">
                   <div className="font-bold text-gray-900 dark:text-white">{r.name}</div>
-                  <div className="text-red-600">{Array.from({ length: 5 }).map((_, i) => <span key={i}>{i<r.rating?'★':'☆'}</span>)}</div>
+                  <div className="text-red-600">{Array.from({ length: 5 }).map((_, i) => <span key={i}>{i < r.rating ? '★' : '☆'}</span>)}</div>
                 </div>
               </header>
               <p className="text-gray-900 dark:text-gray-200 text-sm">{r.text}</p>
@@ -210,9 +263,9 @@ const About = () => {
       <style jsx global>{`
         @keyframes glow {
           0%,100% { opacity: 0.8; }
-          50% { opacity:1; box-shadow:0 0 20px rgba(220,38,38,0.5); }
+          50% { opacity: 1; box-shadow: 0 0 20px rgba(220,38,38,0.5); }
         }
-        .animate-[glow_3s_ease-in-out_infinite] { animation: glow 3s ease-in-out infinite; }
+        .animate-\\[glow_3s_ease-in-out_infinite\\] { animation: glow 3s ease-in-out infinite; }
       `}</style>
     </div>
   );
