@@ -87,9 +87,6 @@ const About = () => {
           <div className="bg-white dark:bg-gray-100 bg-opacity-95 rounded-xl p-8 text-gray-900 dark:text-gray-800 text-sm shadow-md mt-4">
             The typical buying experience of almost any industry is, what's in stock is what's best. That should not be how you buy a bike or service one. The fitting of a new bike is far more important than the industry leads on to. We believe in fit first and buy second. Not stocking all the bikes gives us the freedom to help get each customer what is best for them - not what is best for us to sell them. Even in servicing and upgrades, we consider everything for all we do for each client.
           </div>
-          <div className="flex justify-center">
-            <span className="text-white dark:text-gray-400 text-sm font-light tracking-wide mt-5">Established 2009 · Owner Operated</span>
-          </div>
         </div>
 
         <div className="flex-1 flex flex-col gap-4">
@@ -113,7 +110,7 @@ const About = () => {
         </div>
       </section>
 
-      <section className="border-t border-gray-200 dark:border-gray-700 py-20">
+      <section className="border-t border-gray-200 dark:border-gray-700 py-10">
         <div className="mx-auto">
           <div className="mb-12">
             <h2
@@ -143,8 +140,7 @@ const About = () => {
               I rode BMX bikes around as a kid as many of us did. Daredevil acts with friends with the occasional crash and knocking the wind out of myself. As a teenager I got a Schwinn World Tour road bike for my birthday. Riding longer and faster was fun but lonely as the only one of my friends with a road bike. After turning 16, not much need for a bike.
             </p>
             <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-              Mid-20s, some friends convinced me to do a sprint triathlon. I sucked at the swim, not a bad run, but{' '}
-              <span className="font-semibold text-gray-900 dark:text-white">I loved the bike.</span>{' '}
+              Mid-20s, some friends convinced me to do a sprint triathlon. I sucked at the swim, not a bad run, but I loved the bike.
               That began my obsession. I later found myself working at bike shops and loving helping people enjoy the sport. As I learned more about bike fitting and the difference it made in my own cycling and the people I worked with, fitting became my passion. I loved being able to play with geometries.
             </p>
             <div className="clear-both" />
@@ -173,7 +169,7 @@ const About = () => {
             <p className="text-xs font-semibold tracking-[0.18em] uppercase text-gray-400">Miles ridden, lessons learned</p>
             <div className="md:float-right md:ml-6 md:mb-2 relative w-full md:w-76 h-48 sm:h-52 rounded-xl overflow-hidden shadow-lg">
               <Image
-                src="/philip_3.webp"
+                src="/philip_4.webp"
                 alt=""
                 className="object-cover"
                 fill
@@ -235,11 +231,10 @@ const About = () => {
         </div>
       </section>
 
-      {/* ── Reviews ─────────────────────────────────────────────────── */}
       <section className="px-6 py-12 mx-auto border-t border-gray-200 dark:border-gray-700">
         <h2 ref={reviewsRef} className="text-2xl md:text-3xl font-bold text-center mb-12 mt-4 relative inline-block w-full text-gray-900 dark:text-white">
           What our customers are saying
-          <span className={`absolute bottom-[-9px] left-1/2 transform -translate-x-1/2 h-1 bg-red-600 rounded transition-all duration-1000 ${reviewsLineVisible ? 'w-36' : 'w-0'}`}></span>
+          <span className={`absolute -bottom-2.25 left-1/2 transform -translate-x-1/2 h-1 bg-red-600 rounded transition-all duration-1000 ${reviewsLineVisible ? 'w-36' : 'w-0'}`}></span>
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {reviews.map((r, idx) => (

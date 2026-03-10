@@ -13,7 +13,7 @@ const Footer: React.FC = () => {
     { label: "Bike Fittings", path: "/bikeFittings" },
     { label: "Bikes", path: "/bikes" },
     { label: "Components", path: "/components" },
-    { label: "Bike Services", path: "/bikeServices" },
+    { label: "Bike Maintenance", path: "/bikeMaintenance" },
     { label: "Our Race Team", path: "/ourRaceTeam" },
     { label: "Community", path: "/community" },
     { label: "Contact Us", path: "/contactUs" },
@@ -29,7 +29,7 @@ const Footer: React.FC = () => {
         <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-4">
           <div className="flex items-center gap-4 md:gap-2 cursor-pointer" onClick={() => handleNavigation("/")}>
             <Image src="/shama_logo.png" alt="Shama Cycles Logo" width={48} height={48} className="h-12 w-12" />
-            <p className="text-gray-500 dark:text-gray-400 text-sm">&copy; 2025</p>
+            <p className="text-gray-500 dark:text-gray-400 text-sm">&copy; 2026</p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 md:gap-4">
@@ -70,6 +70,10 @@ const Footer: React.FC = () => {
 
         <div className="mt-4 md:mt-2 text-gray-500 dark:text-gray-400 text-sm md:text-base text-center">
           2000 Edwards St. #B150, Houston, TX 77007
+        </div>
+
+        <div className="mt-4 md:mt-2 text-gray-500 dark:text-gray-400 text-xs md:text-sm text-center">
+          Website made by Ananya Rao
         </div>
       </div>
     </footer>

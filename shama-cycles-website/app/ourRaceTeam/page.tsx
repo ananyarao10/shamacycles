@@ -43,58 +43,65 @@ const OurRaceTeam = () => {
   }, []);
 
   const mensTeam = [
-    'Peter Aubin',
-    'John Donovan',
-    'Erique Williams',
-    'John Yoder',
-    'Philip Shama',
-    'Andrew Yoder',
-    'Taylor Pruet',
-    'Said Assali',
-    'Leonard Gremillion',
-    'Fabian Narvaez',
-    'Vernon McDonald',
-    'Henk Noordermeer',
-    'Reed Olmsteed',
-    'Steve Quick',
-    'Jeff Grant',
-    'Lance Looper',
-    'Jose Baker',
-    'Hendra Wibowo',
-    'Nathan Lesniewski',
-    'Paul VonBurg',
-    'Ahmed King',
-    'Shlomy Goffri',
-    'Grant Najera',
-    'Jason Van Loo',
-    'Stuart Page',
-    'Philip Davis',
+    'Adi Balota',
+    'Andy Kutach',
+    'Bean Elliot',
+    'Bill Lewis',
+    'Bryan Wazbinski',
+    'Bryce Gurick',
+    'Caesar Vielmas',
+    'Chase Collins',
+    'Chris Tutt',
+    'Christian Cotto',
+    'Corbin Gudgell',
+    'Dennis Cardona',
+    'Drew Yoder',
+    'Eddie Gonzalez',
     'Enoc Garza',
-    'Luke Rucker',
-    'Pat Simpson'
+    'Eros Andranga',
+    'Euan MacKay',
+    'Fabian Narvaez',
+    'Ferris Ward',
+    'Greg Gordado',
+    'Gabe Canal',
+    'Grant Najero',
+    'Hendra Wibowo',
+    'Henk Noordermeer',
+    'Ionut Macovei',
+    'Jeff Grant',
+    'Jesper Skov',
+    'John Donavon',
+    'John Yoder',
+    'Jon Goldsmith',
+    'Mike Hogan',
+    'Paul Von Burg',
+    'Seth Cook',
+    'Steve Schnell',
   ];
 
   const womensTeam = [
-    'Jennifer Wagner',
-    'Landi Orza',
-    'Kelley Devine',
-    'Tracy Jones Martin',
-    'Michelle Yoder',
-    'Skevi Yoder',
-    'Ash Lesniewski',
+    'Amanda Schnell',
     'Audrey Maness',
-    'Peggy Yetman',
-    'Isabel Lachner',
+    'Duaa Awabed',
+    'Erika Sanchez',
     'Kate Looney',
-    'Karen Satriano'
+    'Laura Mantilla',
+    'Mafer Pinder',
+    'Megan Stevens',
+    'Rosalina Barragan',
+    'Sanna Younger',
+    'Sarah Dearing',
+    'Terri Quirk',
   ];
 
+  const primarySponsor = { name: "O'Hara Law Firm", logo: '/ohara.png', website: 'https://oharaattorney.com/' };
+
   const sponsors = [
-    { name: 'Hydromax USA', logo: '/hydromax.jpeg', website: 'https://hydromaxusa.com/' },
     { name: 'The Caker', logo: '/thecaker.jpg', website: 'https://www.instagram.com/thecakerhouston/?hl=en' },
-    { name: 'HED Wheels', logo: '/hed.avif', website: 'https://hedcycling.com/' },
+    { name: 'MR.GITRESHOP', logo: '/mrg.jpeg', website: 'https://mrgtireshop.com/' },
     { name: 'Vie13', logo: '/vie13.jpeg', website: 'https://vie13.com/' },
     { name: 'Trinity Estate Homes', logo: '/trinity_estate_homes.png', website: 'https://www.trinityestatehomes.com/' },
+    { name: 'Yoder Remodels', logo: '/yoder.webp', website: 'https://www.yoderremodels.com/' },
   ];
 
   const teamImages = [
@@ -182,6 +189,31 @@ const OurRaceTeam = () => {
         <h2 ref={sponsorsRef} className="text-2xl md:text-3xl font-bold text-center mb-12 dark:text-white relative inline-block w-full">Our sponsors
           <span className={`absolute bottom-[-9] left-1/2 transform -translate-x-1/2 h-1 bg-red-600 rounded transition-all duration-1000 ${sponsorsLineVisible ? 'w-35' : 'w-0'}`}></span>
         </h2>
+
+        {/* Primary Sponsor */}
+        <div className="max-w-6xl mx-auto mb-8">
+          <div className="text-center mb-3">
+            <span className="inline-block text-xs font-medium text-gray-400 dark:text-gray-500 uppercase tracking-widest">Primary Sponsor</span>
+          </div>
+          <a
+            href={primarySponsor.website}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex flex-col items-center gap-4 p-8 mx-auto max-w-sm bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-600 transition-transform hover:-translate-y-1 hover:shadow-xl"
+          >
+            <Image src={primarySponsor.logo} alt={primarySponsor.name} width={160} height={96} className="w-40 h-24 object-contain" />
+            <p className="text-gray-900 dark:text-white font-semibold text-base text-center">{primarySponsor.name}</p>
+          </a>
+        </div>
+
+        {/* Divider */}
+        <div className="flex items-center gap-4 max-w-6xl mx-auto mb-8">
+          <div className="flex-1 h-px bg-gray-200 dark:bg-gray-700" />
+          <span className="text-xs text-gray-400 dark:text-gray-500 uppercase tracking-widest">Supporting Sponsors</span>
+          <div className="flex-1 h-px bg-gray-200 dark:bg-gray-700" />
+        </div>
+
+        {/* Supporting Sponsors */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 max-w-6xl mx-auto">
           {sponsors.map((sponsor, idx) => (
             <a

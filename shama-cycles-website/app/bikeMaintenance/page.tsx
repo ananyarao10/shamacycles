@@ -10,7 +10,9 @@ const BikeServices = () => {
   const [activeCard, setActiveCard] = useState<CardType>(null);
   const [whyChooseLineVisible, setWhyChooseLineVisible] = useState(false);
   const [buildProcessLineVisible, setBuildProcessLineVisible] = useState(false);
+  const [fullServiceLineVisible, setFullServiceLineVisible] = useState(false);
 
+  const fullServiceRef = useRef<HTMLHeadingElement>(null);
   const whyChooseRef = useRef<HTMLHeadingElement>(null);
   const buildProcessRef = useRef<HTMLHeadingElement>(null);
 
@@ -25,6 +27,8 @@ const BikeServices = () => {
               setWhyChooseLineVisible(true);
             } else if (entry.target === buildProcessRef.current) {
               setBuildProcessLineVisible(true);
+            } else if (entry.target === fullServiceRef.current) {
+              setFullServiceLineVisible(true)
             }
           }
         });
@@ -34,6 +38,7 @@ const BikeServices = () => {
 
     if (whyChooseRef.current) observer.observe(whyChooseRef.current);
     if (buildProcessRef.current) observer.observe(buildProcessRef.current);
+    if (fullServiceRef.current) observer.observe(fullServiceRef.current);
 
     return () => observer.disconnect();
   }, []);
@@ -41,7 +46,7 @@ const BikeServices = () => {
   return (
     <div className="mx-auto px-6 py-12">
       <div className={`text-center mb-10 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-5'}`}>
-        <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-gray-900 dark:text-white tracking-[-0.02em]">BIKE SERVICES</h1>
+        <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-gray-900 dark:text-white tracking-[-0.02em]">BIKE MAINTENANCE</h1>
         <div className="h-1.25 w-3/5 mx-auto mt-6 bg-linear-to-r from-transparent via-red-600 to-transparent animate-[glow_3s_ease-in-out_infinite]"></div>
       </div>
 
@@ -178,6 +183,47 @@ const BikeServices = () => {
             </div>
           </div>
         </section>
+
+        <div className='border-t border-gray-200 pt-12'>
+        <section className="mb-12">
+          <h2 ref={fullServiceRef} className="text-2xl md:text-3xl font-bold text-gray-950 dark:text-white mb-12 text-center relative inline-block w-full">Full services available
+            <span className={`absolute bottom-[-9] left-1/2 transform -translate-x-1/2 h-1 bg-red-600 rounded transition-all duration-1000 ${fullServiceLineVisible ? 'w-35' : 'w-0'}`}></span>
+          </h2>
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-7 shadow-lg">
+              <h3 className="font-bold text-gray-950 dark:text-white mb-4 text-lg">What We Service</h3>
+              <ul className="space-y-3">
+                <li className="flex items-start gap-3">
+                  <Check className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
+                  <span className="text-gray-700 dark:text-gray-400">Hybrids and Mountain Bikes</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Check className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
+                  <span className="text-gray-700 dark:text-gray-400">Gravel and Road Bikes</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Check className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
+                  <span className="text-gray-700 dark:text-gray-400">Triathlon and Time Trial Bikes</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Check className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
+                  <span className="text-gray-700 dark:text-gray-400">City and Commuter Bikes</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-7 shadow-lg">
+              <h3 className="font-bold text-gray-950 dark:text-white mb-4 text-lg">Service Details</h3>
+              <p className="text-gray-700 dark:text-gray-400 mb-4">
+                We offer full service on nearly any bike, even those not purchased from us. Our expert technicians handle everything from routine maintenance to complete overhauls.
+              </p>
+              <p className="text-gray-600 dark:text-gray-400 text-sm border-t border-gray-200 dark:border-gray-700 pt-4">
+                <span className="font-semibold">Note:</span> E-Bikes are serviced only if purchased from Shama Cycles.
+              </p>
+            </div>
+          </div>
+        </section>   
+        </div> 
 
         <section className="mb-4">
           <h2 ref={buildProcessRef} className="text-2xl md:text-3xl font-bold text-gray-950 dark:text-white mb-12 text-center relative inline-block w-full">Our build process

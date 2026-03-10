@@ -17,7 +17,7 @@ const Navbar: React.FC = () => {
     { label: "Bike Fittings", path: "/bikeFittings" },
     { label: "Bikes", path: "/bikes" },
     { label: "Components", path: "/components" },
-    { label: "Bike Services", path: "/bikeServices" },
+    { label: "Bike Maintenance", path: "/bikeMaintenance" },
     { label: "Our Race Team", path: "/ourRaceTeam" },
     { label: "Contact Us", path: "/contactUs" },
   ];

@@ -67,9 +67,8 @@ const BikeFittings = () => {
               <h3 className="text-xl font-bold">The Shama Cycles Approach</h3>
             </div>
             <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-6 rounded-b-xl space-y-4 text-sm leading-relaxed">
-              <p className="text-gray-700 dark:text-gray-300">Philip Shama draws on 14+ years of experience under John Cobb (Texas A&M Wind Tunnel), Dr. Andy Pruitt, Retul Fit Programs, and Dan Empfield's FIST fitting.</p>
+              <p className="text-gray-700 dark:text-gray-300">Philip Shama has been doing custom bike fittings since 2007. He draws from years of experience under John Cobb (Texas A&M Wind Tunnel), Dr. Andy Pruitt, Retul Fit Programs, and Dan Empfield's FIST fitting.</p>
               <p className="text-gray-700 dark:text-gray-300">Philip works closely with every client, following up after rides to fine-tune comfort and performance until the fit is just right.</p>
-              <p className="text-gray-700 dark:text-gray-300">Being the largest Guru dealer in the world gives us an advantage in bike fittings and frame design.</p>
             </div>
           </div>
 
@@ -118,7 +117,7 @@ const BikeFittings = () => {
               <div className="flex items-start gap-4 mb-6">
                 <div className="text-4xl">🎯</div>
                 <div>
-                  <h3 className="text-2xl font-bold text-gray-900 dark:text-white">3D Motion Capture</h3>
+                  <h3 className="text-2xl font-bold text-gray-900 dark:text-white">Velogic 3D Motion Capture</h3>
                   <p className="text-2xl font-bold text-red-600 mt-1">$250</p>
                 </div>
               </div>
@@ -142,7 +141,7 @@ const BikeFittings = () => {
               <div className="flex items-start gap-4 mb-6">
                 <div className="text-4xl">🚲</div>
                 <div>
-                  <h3 className="text-2xl font-bold text-gray-900 dark:text-white">New/Custom Bike</h3>
+                  <h3 className="text-2xl font-bold text-gray-900 dark:text-white">New/Custom DFU Bike</h3>
                   <p className="text-2xl font-bold text-red-600 mt-1">$300</p>
                 </div>
               </div>
@@ -185,7 +184,7 @@ const BikeFittings = () => {
               <div className="grid grid-cols-2 gap-6">
                 <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-6 rounded-xl">
                   <p className="text-gray-600 dark:text-gray-400 text-sm mb-2">Appointment Duration</p>
-                  <p className="text-2xl font-bold text-gray-900 dark:text-white">1-2 hours</p>
+                  <p className="text-2xl font-bold text-gray-900 dark:text-white">~1 hour</p>
                 </div>
                 <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-6 rounded-xl">
                   <p className="text-gray-600 dark:text-gray-400 text-sm mb-2">Appointments Per Day</p>
@@ -210,15 +209,15 @@ const BikeFittings = () => {
               },
               {
                 q: 'How long does a bike fitting take?',
-                a: 'Most fittings take between 1–2 hours. We intentionally limit the number of daily appointments so each rider receives focused, unrushed attention.',
+                a: 'Most fittings take about 1 hour. We intentionally limit the number of daily appointments so each rider receives focused attention.',
               },
               {
                 q: 'What should I bring to my fitting?',
-                a: 'Bring your bike, cycling shoes, and the kit you normally ride in. If you\'ve experienced discomfort or have specific goals, we\'ll discuss those as well.',
+                a: 'Bring your bike, cycling shoes, and the kit you normally ride in. Helmets are not necessary. If you\'ve experienced discomfort or have specific goals, we\'ll discuss those as well.',
               },
               {
                 q: 'Will I need follow-up adjustments?',
-                a: 'Sometimes, yes. We encourage feedback after you\'ve ridden so we can fine-tune your position if needed. A great fit is an ongoing process.',
+                a: 'Sometimes, yes. We encourage feedback after you\'ve ridden so we can fine-tune your position if needed.  If we make crank length or other drastic changes, follow ups are definitely expected.',
               },
             ].map((item, index) => {
               const isOpen = openFaq === index;
