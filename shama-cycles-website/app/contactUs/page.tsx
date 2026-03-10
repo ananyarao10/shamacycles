@@ -239,7 +239,17 @@ const ContactUs = () => {
               Our shop on Edwards St - Park on the street out front!
             </p>
           </div>
+          
         </div>
+
+        <div className="mt-10 mb-4 flex items-center justify-center gap-3">
+          <div className="h-px w-10 bg-linear-to-r from-transparent to-gray-300 dark:to-gray-600"></div>
+          <p className="text-[11px] tracking-widest uppercase text-gray-400 dark:text-gray-500 font-light">
+            designed by <span className="text-gray-500 dark:text-gray-400 font-medium tracking-wide normal-case not-italic">Ananya Rao</span>
+          </p>
+          <div className="h-px w-10 bg-linear-to-l from-transparent to-gray-300 dark:to-gray-600"></div>
+        </div>
+
       </div>
     </div>
   );

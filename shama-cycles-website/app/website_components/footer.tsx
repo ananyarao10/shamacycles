@@ -71,10 +71,6 @@ const Footer: React.FC = () => {
         <div className="mt-4 md:mt-2 text-gray-500 dark:text-gray-400 text-sm md:text-base text-center">
           2000 Edwards St. #B150, Houston, TX 77007
         </div>
-
-        <div className="mt-4 md:mt-2 text-gray-500 dark:text-gray-400 text-xs md:text-sm text-center">
-          Website made by Ananya Rao
-        </div>
       </div>
     </footer>
   );
