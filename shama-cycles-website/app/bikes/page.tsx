@@ -115,19 +115,27 @@ const Bikes = () => {
     },
     { 
       name: 'Santa Cruz', 
-      logo: '/santa_cruz_3.jpeg',
+      logo: '/santa_cruz_1.webp',
       description: 'Durable, well-engineered gravel and mountain bikes focused on suspension design and real-world performance.',
       tags: ['Gravel', 'Mountain', 'Adventure'],
-      gallery: ['/santa_cruz_1.jpeg', '/santa_cruz_2.jpeg', '/santa_cruz_3.jpeg'],
+      gallery: ['/santa_cruz_1.webp', '/santa_cruz_3.webp', '/santa_cruz_2.jpg'],
       website: 'https://santacruzbicycles.com/'
     },
     { 
       name: 'Cervélo', 
-      logo: '/cervelo_3.jpeg',
+      logo: '/cervelo_2.avif',
       description: 'Engineering-driven brand with emphasis on aerodynamics and data-backed design across multiple disciplines.',
       tags: ['Road', 'Tri', 'Gravel', 'Aero'],
-      gallery: ['/cervelo_1.jpeg', '/cervelo_2.jpeg', '/cervelo_3.jpeg'],
+      gallery: ['/cervelo_2.avif', '/cerevelo_1.jpg', '/cervelo_3.webp'],
       website: 'https://cervelo.com/'
+    },
+    { 
+      name: 'Woom', 
+      logo: '/woom_1.png',
+      description: 'Austrian brand dedicated to making the best kids bikes in the world — lightweight, perfectly sized, and designed to make learning to ride feel natural and fun.',
+      tags: ['Kids', 'Lightweight', 'Adventure'],
+      gallery: ['/woom_1.png', '/woom_3.png', '/woom_2.jpg'],
+      website: 'https://woom.com/'
     },
   ];
 
@@ -164,19 +172,31 @@ const Bikes = () => {
 
       <div className={`px-6 py-8 mx-auto transition-all duration-1000 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"}`}>
         <div className="grid gap-6 lg:grid-cols-5 md:grid-cols-3 sm:grid-cols-2">
-          {brands.map((brand, index) => (
-            <div 
-              key={index}
-              className="group flex flex-col items-center gap-4 p-6 bg-white dark:bg-gray-800 rounded-xl shadow-sm hover:shadow-lg cursor-pointer transition-all duration-300 hover:-translate-y-2 border border-gray-100 dark:border-gray-700"
-              onClick={() => setSelectedBrand(brand)} 
-            >
-              <div className="w-full h-32 flex items-center justify-center overflow-hidden relative bg-white dark:bg-gray-700 rounded-lg transition">
-                <Image src={brand.logo} alt={brand.name} className="rounded-lg object-contain p-2" fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" />
-              </div>
-              <h3 className="text-base font-semibold text-center text-gray-900 dark:text-white">{brand.name}</h3>
+        {brands.slice(0, -1).map((brand, index) => (
+          <div 
+            key={index}
+            className="group flex flex-col items-center gap-4 p-6 bg-white dark:bg-gray-800 rounded-xl shadow-sm hover:shadow-lg cursor-pointer transition-all duration-300 hover:-translate-y-2 border border-gray-100 dark:border-gray-700"
+            onClick={() => setSelectedBrand(brand)} 
+          >
+            <div className="w-full h-32 flex items-center justify-center overflow-hidden relative bg-white dark:bg-gray-700 rounded-lg transition">
+              <Image src={brand.logo} alt={brand.name} className="rounded-lg object-contain p-2" fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" />
             </div>
-          ))}
+            <h3 className="text-base font-semibold text-center text-gray-900 dark:text-white">{brand.name}</h3>
+          </div>
+        ))}
+      </div>
+
+      <div className="flex justify-center mt-6">
+        <div 
+          className="group flex flex-col items-center gap-4 p-6 bg-white dark:bg-gray-800 rounded-xl shadow-sm hover:shadow-lg cursor-pointer transition-all duration-300 hover:-translate-y-2 border border-gray-100 dark:border-gray-700 w-full max-w-[calc(20%-12px)]"
+          onClick={() => setSelectedBrand(brands[brands.length - 1])} 
+        >
+          <div className="w-full h-32 flex items-center justify-center overflow-hidden relative bg-white dark:bg-gray-700 rounded-lg transition">
+            <Image src={brands[brands.length - 1].logo} alt={brands[brands.length - 1].name} className="rounded-lg object-contain p-2" fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" />
+          </div>
+          <h3 className="text-base font-semibold text-center text-gray-900 dark:text-white">{brands[brands.length - 1].name}</h3>
         </div>
+      </div>
       </div>
 
       <div className="px-6 py-12 mx-auto border-t border-gray-200 dark:border-gray-700">

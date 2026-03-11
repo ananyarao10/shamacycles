@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { Wrench, Zap, Radio, Check, ArrowRight } from "lucide-react";
+import Link from "next/link";
 
 type CardType = "frames" | "wheels" | "groups" | null;
 
@@ -11,10 +12,12 @@ const BikeServices = () => {
   const [whyChooseLineVisible, setWhyChooseLineVisible] = useState(false);
   const [buildProcessLineVisible, setBuildProcessLineVisible] = useState(false);
   const [fullServiceLineVisible, setFullServiceLineVisible] = useState(false);
+  const raceDayRef = useRef<HTMLHeadingElement>(null);
 
   const fullServiceRef = useRef<HTMLHeadingElement>(null);
   const whyChooseRef = useRef<HTMLHeadingElement>(null);
   const buildProcessRef = useRef<HTMLHeadingElement>(null);
+  const [raceDayLineVisible, setRaceDayLineVisible] = useState(false);
 
   useEffect(() => {
     setTimeout(() => setIsVisible(true), 0);
@@ -29,6 +32,8 @@ const BikeServices = () => {
               setBuildProcessLineVisible(true);
             } else if (entry.target === fullServiceRef.current) {
               setFullServiceLineVisible(true)
+            } else if (entry.target === raceDayRef.current) {
+              setRaceDayLineVisible(true);
             }
           }
         });
@@ -39,6 +44,7 @@ const BikeServices = () => {
     if (whyChooseRef.current) observer.observe(whyChooseRef.current);
     if (buildProcessRef.current) observer.observe(buildProcessRef.current);
     if (fullServiceRef.current) observer.observe(fullServiceRef.current);
+    if (raceDayRef.current) observer.observe(raceDayRef.current);
 
     return () => observer.disconnect();
   }, []);
@@ -264,6 +270,50 @@ const BikeServices = () => {
           </div>
         </section>     
       </div>
+      <section className="mt-16 border-t border-gray-200 dark:border-gray-700 pt-12">
+        <h2 ref={raceDayRef} className="text-2xl md:text-3xl font-bold text-gray-950 dark:text-white mb-12 text-center relative inline-block w-full">Race day ready
+          <span className={`absolute bottom-[-9] left-1/2 transform -translate-x-1/2 h-1 bg-red-600 rounded transition-all duration-1000 ${raceDayLineVisible ? 'w-35' : 'w-0'}`}></span>
+        </h2>
+
+        <div className="grid md:grid-cols-2 gap-10 items-center">
+          <div>
+            <p className="text-gray-700 dark:text-gray-400 mb-5">
+              A race is won or lost before the start line. Our race day tune-up gets your bike into peak condition ahead of your event — not the morning of, but with enough time to ensure everything is dialed in and working perfectly.
+            </p>
+            <p className="text-gray-700 dark:text-gray-400 mb-6">
+              We go through the entire bike: drivetrain, brakes, shifting, bolts, tyres, and finish it off with a full detail so you show up looking and feeling sharp.
+            </p>
+            <ul className="space-y-3 mb-8">
+              <li className="flex items-start gap-3">
+                <Check className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
+                <span className="text-gray-700 dark:text-gray-400">Full drivetrain clean, lube, and adjustment</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <Check className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
+                <span className="text-gray-700 dark:text-gray-400">Brake and shifting precision check</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <Check className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
+                <span className="text-gray-700 dark:text-gray-400">Bolt torque check and tyre pressure set</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <Check className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
+                <span className="text-gray-700 dark:text-gray-400">Complete bike detail — frame, wheels, cockpit</span>
+              </li>
+            </ul>
+          </div>
+
+          <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-lg p-10 flex flex-col items-center text-center">
+            <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mb-5">
+              <Zap className="text-red-600" size={28} />
+            </div>
+            <h3 className="text-2xl font-bold text-gray-950 dark:text-white mb-2">Race Day Tune-Up</h3>
+            <p className="text-gray-500 dark:text-gray-400 mb-6 text-sm">Scheduled in advance of your event</p>
+            <div className="text-5xl font-bold text-red-600 mb-2">$150</div>
+            <span className="text-gray-500 dark:text-gray-400 text-sm mb-8">Full service + detail included</span>
+          </div>
+        </div>
+      </section>
     </div>
   );
 };
