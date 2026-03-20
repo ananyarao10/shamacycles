@@ -176,7 +176,8 @@ const BikeFittings = () => {
               <div>
                 <h3 className="text-xl md:text-2xl font-bold text-gray-900 dark:text-white mb-3">What to Expect</h3>
                 <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">When you book a bike fitting appointment, you'll receive a calendar invite. Please arrive 15 minutes early and be ready to discuss your riding goals.</p>
-                <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">We limit to 2 fit appointments per day to ensure personalized attention and adequate time for each appointment.</p>
+                <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">We limit to 3 fit appointments per day to ensure personalized attention and adequate time for each appointment.</p>
+                <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-2"><span className="font-semibold">Please call the shop</span> make sure to specify your desired fit in the comments for your booking</p>
                 <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-2"><span className="font-semibold">Please call the shop</span> if the day or time you need is already booked</p>
                 <p className="text-gray-700 dark:text-gray-300 leading-relaxed"><span className="font-semibold">Please call if you make an appointment but can't come anymore</span> so we can open up that slot for other riders</p>
               </div>
@@ -188,7 +189,7 @@ const BikeFittings = () => {
                 </div>
                 <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-6 rounded-xl">
                   <p className="text-gray-600 dark:text-gray-400 text-sm mb-2">Appointments Per Day</p>
-                  <p className="text-2xl font-bold text-gray-900 dark:text-white">Limited to 2</p>
+                  <p className="text-2xl font-bold text-gray-900 dark:text-white">Limited to 3</p>
                 </div>
               </div>
             </div>
