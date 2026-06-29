@@ -71,6 +71,26 @@ const Footer: React.FC = () => {
         <div className="mt-4 md:mt-2 text-gray-500 dark:text-gray-400 text-sm md:text-base text-center">
           2000 Edwards St. #B150, Houston, TX 77007
         </div>
+
+        <div className="mt-3 text-gray-500 dark:text-gray-400 text-sm text-center flex justify-center gap-4">
+          <a
+            href="/Shama%20Cycles%20Privacy%20Policy.pdf"
+            target="_blank"
+            rel="noreferrer"
+            className="hover:text-gray-700 dark:hover:text-gray-300 transition"
+          >
+            Privacy
+          </a>
+          <span className="text-red-600 hidden md:inline">|</span>
+          <a
+            href="/Shama%20Cycles%20Terms%20of%20Service%20SMS.pdf"
+            target="_blank"
+            rel="noreferrer"
+            className="hover:text-gray-700 dark:hover:text-gray-300 transition"
+          >
+            Policies
+          </a>
+        </div>
       </div>
     </footer>
   );
