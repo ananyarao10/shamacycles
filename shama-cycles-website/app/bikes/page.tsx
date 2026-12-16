@@ -50,14 +50,6 @@ const Bikes = () => {
 
   const brands: Brand[] = [
     { 
-      name: '3T Bike', 
-      logo: '/3t_3.jpg',
-      description: 'Italian innovators who pioneered disc brakes and 1X setups on road bikes before anyone else thought it made sense.',
-      tags: ['Road', 'Gravel', 'Racing'],
-      gallery: ['/3t_3.jpg', '/3t_1.jpg', '/3t_2.jpg'],
-      website: 'https://3tbikes.com/'
-    },
-    { 
       name: 'TIME', 
       logo: '/time_1.webp',
       description: 'American brand obsessed with how a bike feels to ride, with proprietary carbon construction that delivers smooth, responsive handling.',
@@ -114,20 +106,12 @@ const Bikes = () => {
       website: 'https://officinemattio.com/'
     },
     { 
-      name: 'Santa Cruz', 
-      logo: '/santa_cruz_1.webp',
-      description: 'Durable, well-engineered gravel and mountain bikes focused on suspension design and real-world performance.',
-      tags: ['Gravel', 'Mountain', 'Adventure'],
-      gallery: ['/santa_cruz_1.webp', '/santa_cruz_3.webp', '/santa_cruz_2.jpg'],
-      website: 'https://santacruzbicycles.com/'
-    },
-    { 
-      name: 'Cervélo', 
-      logo: '/cervelo_2.avif',
-      description: 'Engineering-driven brand with emphasis on aerodynamics and data-backed design across multiple disciplines.',
-      tags: ['Road', 'Tri', 'Gravel', 'Aero'],
-      gallery: ['/cervelo_2.avif', '/cerevelo_1.jpg', '/cervelo_3.webp'],
-      website: 'https://cervelo.com/'
+      name: 'PINARELLO', 
+      logo: '/pinarello_1.webp',
+      description: 'Italian brand focused on racing aerodynamics and speed, using signature asymmetrical carbon designs to deliver stiff, responsive handling.',
+      tags: ['Road', 'Gravel', 'Racing', 'Aero'],
+      gallery: ['/pinarello_1.webp'],
+      website: 'https://pinarello.com/usa/en/bikes/road'
     },
     { 
       name: 'Woom', 
@@ -171,32 +155,26 @@ const Bikes = () => {
       </div>
 
       <div className={`px-6 py-8 mx-auto transition-all duration-1000 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"}`}>
-        <div className="grid gap-6 lg:grid-cols-5 md:grid-cols-3 sm:grid-cols-2">
-        {brands.slice(0, -1).map((brand, index) => (
-          <div 
-            key={index}
-            className="group flex flex-col items-center gap-4 p-6 bg-white dark:bg-gray-800 rounded-xl shadow-sm hover:shadow-lg cursor-pointer transition-all duration-300 hover:-translate-y-2 border border-gray-100 dark:border-gray-700"
-            onClick={() => setSelectedBrand(brand)} 
-          >
-            <div className="w-full h-32 flex items-center justify-center overflow-hidden relative bg-white dark:bg-gray-700 rounded-lg transition">
-              <Image src={brand.logo} alt={brand.name} className="rounded-lg object-contain p-2" fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" />
+        <div className="flex flex-wrap justify-center gap-6">
+          {brands.map((brand) => (
+            <div
+              key={brand.name}
+              className="group flex flex-col items-center gap-4 p-6 bg-white dark:bg-gray-800 rounded-xl shadow-sm hover:shadow-lg cursor-pointer transition-all duration-300 hover:-translate-y-2 border border-gray-100 dark:border-gray-700 w-full sm:w-[calc((100%_-_1.5rem)/2)] md:w-[calc((100%_-_3rem)/3)] lg:w-[calc((100%_-_6rem)/5)]"
+              onClick={() => setSelectedBrand(brand)}
+            >
+              <div className="w-full h-32 flex items-center justify-center overflow-hidden relative bg-white dark:bg-gray-700 rounded-lg transition">
+                <Image
+                  src={brand.logo}
+                  alt={brand.name}
+                  className="rounded-lg object-contain p-2"
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                />
+              </div>
+              <h3 className="text-base font-semibold text-center text-gray-900 dark:text-white">{brand.name}</h3>
             </div>
-            <h3 className="text-base font-semibold text-center text-gray-900 dark:text-white">{brand.name}</h3>
-          </div>
-        ))}
-      </div>
-
-      <div className="flex justify-center mt-6">
-        <div 
-          className="group flex flex-col items-center gap-4 p-6 bg-white dark:bg-gray-800 rounded-xl shadow-sm hover:shadow-lg cursor-pointer transition-all duration-300 hover:-translate-y-2 border border-gray-100 dark:border-gray-700 w-full max-w-[calc(20%-12px)]"
-          onClick={() => setSelectedBrand(brands[brands.length - 1])} 
-        >
-          <div className="w-full h-32 flex items-center justify-center overflow-hidden relative bg-white dark:bg-gray-700 rounded-lg transition">
-            <Image src={brands[brands.length - 1].logo} alt={brands[brands.length - 1].name} className="rounded-lg object-contain p-2" fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" />
-          </div>
-          <h3 className="text-base font-semibold text-center text-gray-900 dark:text-white">{brands[brands.length - 1].name}</h3>
+          ))}
         </div>
-      </div>
       </div>
 
       <div className="px-6 py-12 mx-auto border-t border-gray-200 dark:border-gray-700">
